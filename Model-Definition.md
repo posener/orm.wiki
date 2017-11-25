@@ -12,7 +12,7 @@ Current supported field types:
 The default SQL column type for each field is according to the chosen SQL backend.
 Different SQL dialects might result in different SQL column type.
 
-# tags
+# Customize fields properties
 
 The columns properties can be overridden with Go struct field tags.
 The `orm` command line will consider the `sql` keyword in the tag of any field.
