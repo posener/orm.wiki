@@ -1,7 +1,3 @@
-Welcome to the orm wiki!
-
-# Model definition
-
 In the model, it is possible to annotate a field with Go tags.
 `orm` will consider the `sql` keyword in the tag of any field.
 
