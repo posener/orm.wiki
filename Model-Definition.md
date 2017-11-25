@@ -1,5 +1,36 @@
-In the model, it is possible to annotate a field with Go tags.
-`orm` will consider the `sql` keyword in the tag of any field.
+The `orm` package is creates functions for communicating with database, according to a specific model.
+This model, is a Go struct. It's fields are translated to SQL columns.
+
+Current supported field types:
+
+- [x] int, int32, int64
+- [x] float, float32, float64
+- [x] string, []byte
+- [x] bool
+- [x] time.Time
+
+The default SQL column type for each field is according to the chosen SQL backend.
+Different SQL dialects might result in different SQL column type.
+
+# tags
+
+The columns properties can be overridden with Go struct field tags.
+The `orm` command line will consider the `sql` keyword in the tag of any field.
+
+For example:
+
+```go
+type Person struct {
+  Name string `sql:"<tags for orm command line>"`
+  Age  int
+}
+```
+
+`orm` is using the standard go tagging convention:
+
+- Multiple properties can be separated with a semicolons (`;`) inside the quotes.
+- A property may be a key-value pair, separated with colons (`:`).
+- A property may contain the space character.
 
 ## Supported Tags
 
