@@ -42,3 +42,22 @@ The supported tags are shown in [ParseTags](https://github.com/posener/orm/blob/
 - `auto_increment`/`auto increment`: Apply auto increment for this column.
 - `unique`: Each row in this column must be unique.
 - `default`: Give a default value for this field.
+
+## Embedded types
+
+The usage of embedded Go fields in a struct will result in extending their parent's columns.
+For example, the table of struct `Employee` in the following example:
+
+```go
+type Employee struct {
+	Person
+	Salary int
+}
+
+type Person struct {
+	Name       string
+	Age        int
+}
+```
+
+will result in a table with three columns: "name", "age" and "salary".
