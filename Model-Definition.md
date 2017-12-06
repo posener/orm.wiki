@@ -8,6 +8,7 @@ Current supported field types:
 - [x] string, []byte
 - [x] bool
 - [x] time.Time
+- [x] Other structs that are composed from those fields
 
 The default SQL column type for each field is according to the chosen SQL backend.
 Different SQL dialects might result in different SQL column type.
