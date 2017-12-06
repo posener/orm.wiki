@@ -50,3 +50,19 @@ items, err := aORM.Select().SelectName().JoinB(bORM.Select().SelectName().Scanne
 ```
 
 The above query will return only the name column of A and B.
+
+# One to Many Relationship
+
+```go
+type A struct {
+  ID   int64 `sql:"primary key;auto increment"`
+  Name string
+  B    []B
+}
+
+type B struct {
+  ID   int64 `sql:"primary key;auto increment"`
+  Name string
+  AID  int64 `sql:"foreign key:./.A"
+}
+```
