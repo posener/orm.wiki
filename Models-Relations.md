@@ -53,6 +53,10 @@ The above query will return only the name column of A and B.
 
 # One to Many Relationship
 
+To define a many-to-many relationship, we should define two things:
+1. In the "one" side: a slice of the type of the "many" side, or slice to pointers of that type. (field `A.B` below)
+2. In the "many" side: a field with the "one" side primary key type, with the foreign key tag indicating type A. (field `B.AID` below)
+
 ```go
 type A struct {
   ID   int64 `sql:"primary key;auto increment"`
