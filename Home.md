@@ -1,6 +1,6 @@
 Welcome to the orm wiki!
 
-# Compare with other Go ORMs
+### Compare with other Go ORMs
 
 |     | ORM | [gorm](http://jinzhu.me/gorm/) |
 | --- | --- | ---- |
