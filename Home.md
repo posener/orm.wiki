@@ -6,5 +6,6 @@ Welcome to the orm wiki!
 | --- | --- | ---- |
 | Typed API | V | X |
 | `Context` support | V | X |
+| Custom logger | V | X |
 
 
