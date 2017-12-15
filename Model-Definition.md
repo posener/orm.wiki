@@ -37,7 +37,7 @@ type Person struct {
 
 The supported tags are shown in [ParseTags](https://github.com/posener/orm/blob/master/common/tags.go#L32) function.
 
-(Each key can be with space as shown below, with underscores instead of the spaces, or as one word, without the spaces)
+> Each key can be with space as shown below, with underscores instead of the spaces, or as one word, without the spaces
 
 - `type`: Type of SQL column.
 - `primary key`: Is the field a primary key. (Can be given to multiple fields in the same struct)
