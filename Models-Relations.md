@@ -20,7 +20,7 @@ type B struct {
 
 ### Insert
 
-When inserting an item of type `A`, the ORM layer will try to take `A.B.ID` as the ID of type `B` related to that `A` object, and add it as the value of the foreign key column, referencing B.
+When inserting an item of type `A`, the ORM layer will try to take the primary key or unique constrain keys, in our case `A.B.ID`, as the ID of type `B` related to that `A` object, and add it as the value of the foreign key column, referencing B.
 
 ```go
 aORM.Insert().InsertA(&A{Name: "James", B: &B{ID: 12}}).Exec()
