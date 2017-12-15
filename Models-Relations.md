@@ -2,8 +2,10 @@ It is possible to define relations between models.
 
 # One to One relation
 
-In the following example, A has a one-to-one relationship to B. It has a field that is of type B, it could either of type `B` or a pointer `*B` to indicate a one-to-one relationship.
-Also, `B` must have a primary key to be pointed by a foreign key column that is automatically added to A.
+To define one-to-one relation we should have two types, one (A) is referencing the other (B). We should make sure that we have the followings:
+
+1. The referencing type `A`: has a referencing field of type `*B` or `B`.
+2. The referenced type `B`: has a primary key or unique constrains.
 
 ```go
 type A struct {
@@ -17,6 +19,8 @@ type B struct {
   Name string
 }
 ```
+
+> If the definition is partial, running `orm` for generating the code will return an error.
 
 ### Insert
 
