@@ -18,11 +18,6 @@ type B struct {
 }
 ```
 
-Current limitations:
-
-- can only have one one-to-one relationship to each type.
-- can't have a circular relationship to itself.
-
 ### Insert
 
 When inserting an item of type `A`, the ORM layer will try to take `A.B.ID` as the ID of type `B` related to that `A` object, and add it as the value of the foreign key column, referencing B.
