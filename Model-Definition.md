@@ -36,13 +36,19 @@ type Person struct {
 ## Supported Tags
 
 The supported tags are shown in [ParseTags](https://github.com/posener/orm/blob/master/common/tags.go#L32) function.
+(each key can be with space as shown below, with underscores instead of the spaces, or as one word, without the spaces)
 
 - `type`: Type of SQL column.
-- `primary_key`/`primary key`: Is the field a primary key. (can be given to multiple fields in the same struct)
-- `not null`/`not_null`: Field is not allowed to be null.
-- `auto_increment`/`auto increment`: Apply auto increment for this column.
+- `primary key`: Is the field a primary key. (can be given to multiple fields in the same struct)
+- `not null`: Field is not allowed to be null.
+- `auto increment`/`auto_increment`: Apply auto increment for this column.
 - `unique`: Each row in this column must be unique.
 - `default`: Give a default value for this field.
+- `referencing field`:  is to used when type A has a one-to-many relationship
+  to type B, and type B has more than one fields that reference type A.
+  in this case, the one-to-many field in A, for example 'Bs []B' should add
+  a tag with the name of the field in B that referencing it. So if type
+  B hash 'A1, A2 A', type B should add tag `sql:"referencing field:A1"`.
 
 ## Embedded types
 
