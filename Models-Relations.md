@@ -53,20 +53,45 @@ The above query will return only the name column of A and B.
 
 # One to Many Relationship
 
-To define a many-to-many relationship, we should define two things:
-1. In the "one" side: a slice of the type of the "many" side, or slice to pointers of that type. (field `A.B` below)
-2. In the "many" side: a field with the "one" side primary key type, with the foreign key tag indicating type A. (field `B.AID` below)
+To definition of a one-to-many relationship includes two parts. Lets say that a struct A has a one-to-many relationship to struct B, so one `A` references many `B`:
+
+1. In the "one" side (A): must have a slice of the type of `B`: `[]B`, or slice of pointers to `B`: `[]*B`. (Field `Bs` in type `A` below).
+2. The "one" side (A): must have a primary key or unique keys. So `B` could reference it.
+3. In the "many" side (B): In order to achieve the relationship, the SQL tables of `B` must have a foreign key to `A`. Thus, a field with type `*A` or `A` type must be added to `B`. (field `B.AID` below).
 
 ```go
 type A struct {
   ID   int64 `sql:"primary key;auto increment"`
   Name string
-  B    []B
+  Bs    []B
 }
 
 type B struct {
   ID   int64 `sql:"primary key;auto increment"`
   Name string
-  AID  int64 `sql:"foreign key:./.A"
+  A    *A
+}
+```
+
+> If some of the conditions are missing, the `orm` command line will return an error when generating the code.
+
+### Ambiguity
+
+In case that the "many" side has several references to the "one" side, an ambiguity condition happens, the `orm` command doesn't know which of the foreign key belongs to the one-to-many condition. It will return an error when generating the code.
+
+In order to overcome the ambiguity, we should define which of the foreign keys is the one that defines the one-to-many relationship.
+To do so, add the `referencing field` tag to the "one" side, as shown below:
+
+```go
+type A struct {
+  ID   int64  `sql:"primary key;auto increment"`
+  Name string
+  Bs   []B    `sql:"referencing field:A1"`
+}
+
+type B struct {
+  ID     int64 `sql:"primary key;auto increment"`
+  Name   string
+  A1, A2 *A
 }
 ```
