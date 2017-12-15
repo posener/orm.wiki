@@ -36,10 +36,11 @@ type Person struct {
 ## Supported Tags
 
 The supported tags are shown in [ParseTags](https://github.com/posener/orm/blob/master/common/tags.go#L32) function.
-(each key can be with space as shown below, with underscores instead of the spaces, or as one word, without the spaces)
+
+(Each key can be with space as shown below, with underscores instead of the spaces, or as one word, without the spaces)
 
 - `type`: Type of SQL column.
-- `primary key`: Is the field a primary key. (can be given to multiple fields in the same struct)
+- `primary key`: Is the field a primary key. (Can be given to multiple fields in the same struct)
 - `not null`: Field is not allowed to be null.
 - `auto increment`/`auto_increment`: Apply auto increment for this column.
 - `unique`: Each row in this column must be unique.
