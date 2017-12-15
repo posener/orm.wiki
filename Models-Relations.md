@@ -72,7 +72,7 @@ type B struct {
 }
 ```
 
-> If some of the conditions are missing, the `orm` command line will return an error when generating the code.
+> If the definition is partial, running `orm` for generating the code will return an error.
 
 ### Ambiguity
 
