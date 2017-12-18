@@ -68,4 +68,4 @@ type Person struct {
 }
 ```
 
-will result in a table with three columns: "name", "age" and "salary".
+will result in a table with three columns: "salary", "person_name" and "person_age". The "person_" prefix is added to the field name for uniqueness, so that if the `Employee` struct had also a field `Name`, they would map to different columns in the SQL table.
