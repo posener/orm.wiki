@@ -31,7 +31,6 @@ Let's go over the API features, and investigate what can we do next.
 
 ```go
 type API interface {
-  Close() error
   Create() *CreateBuilder
   Select() *SelectBuilder
   Insert() *InsertBuilder
@@ -39,9 +38,6 @@ type API interface {
   Delete() *DeleteBuilder
 }
 ```
-
-`Close` is used to close the underlying database connection.
-`Logger` is used to set logging for the ORM package. it receives an `fmt.Printf`-like function, so you can enjoy it with any logging library of your choice.
 
 All other functions, return a "builder" object. Those builder objects are used to build an SQL query with model-specific functions. internally they save the configuration n a "params" object, which eventually is used to construct the SQL query.
 The "builder" objects have configuration functions, that modify the "builder" object and return it. So according to the programmer's convinence, they could be chained or called sequentially.
