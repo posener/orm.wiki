@@ -37,7 +37,6 @@ type API interface {
   Insert() *InsertBuilder
   Update() *UpdateBuilder
   Delete() *DeleteBuilder
-  Logger(Logger)
 }
 ```
 
