@@ -42,7 +42,7 @@ The supported tags are shown in [ParseTags](https://github.com/posener/orm/blob/
 - `type`: Type of SQL column.
 - `primary key`: Is the field a primary key. (Can be given to multiple fields in the same struct)
 - `not null`: Field is not allowed to be null.
-- `auto increment`/`auto_increment`: Apply auto increment for this column.
+- `auto increment`: Apply auto increment for this column.
 - `unique`: Each row in this column must be unique.
 - `default`: Give a default value for this field.
 - `referencing field`:  is to used when type A has a one-to-many relationship
