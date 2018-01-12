@@ -50,6 +50,7 @@ The supported tags are shown in [ParseTags](https://github.com/posener/orm/blob/
   in this case, the one-to-many field in A, for example 'Bs []B' should add
   a tag with the name of the field in B that referencing it. So if type
   B hash 'A1, A2 A', type B should add tag `sql:"referencing field:A1"`.
+- `-`: Tells orm to ignore this field.
 
 ## Embedded types
 
