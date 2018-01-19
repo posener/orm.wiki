@@ -94,3 +94,53 @@ type B struct {
   A1, A2 *A
 }
 ```
+
+# General Relations
+
+`orm` provides any sort of other relations by using relations tables.
+
+Any type may have any sort of relation to any other type, when the condition below apply:
+
+* Both types have primary keys.
+
+When this is the case, any one of the objects may have a field of the other type. 
+
+When this field is a pointer, or just value of the other type, this is a one-to-one relation, as given above.
+
+When this field is a slice, or slice of pointers of the other type, the relation can be created with a
+relation table.
+
+* A relation table is an additional table, with name `"rel_<pointing type name>_<field name>"`, that have
+columns which are foreign keys to both types' primary keys. 
+* Any row in this table is a relation between two objects of those types.
+* The relation can have a custom name with a given tag of the field: `sql:"relation name:<my relation name>"`.
+* If fields in both types have the same `"relation name"`, this relation turns into a many-to-many relation -
+Any relation that will be added to the first type, will be shown in the second type and vice-versa.
+
+## Relation tables should be created.
+
+Creating the relation tables should be done after the tables of both types were created, since thy have
+a foreign key condition to both of those types.
+Creating those tables is done with the `CreateBuilder` of the `orm` object:
+
+```go
+err := aORM.Create().Relations().Exec()
+```
+
+## Adding and removing relations
+
+When a type has a relation, adding and removing relations can be done with a builder that is 
+added to the `orm` object.
+This builder is named `orm.Relation<relation name>`, and will have an `Add` method and `Remove` method
+that accepts the primary keys of both types. It also has a `Context` method to apply context to the request.
+Finally, it has an `Exec` method that actually perform the relation operation:
+
+```go
+err := a.RelationB1().Add(a1.ID, b1.ID)
+...
+err := b.RelationA1().Add(b1.ID, a1.ID)
+...
+err := b.RelationA1().Remove(b1.ID, a1.ID)
+```
+
+Queries are done in a similar way to querying any other kind of relation.
