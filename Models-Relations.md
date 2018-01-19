@@ -143,4 +143,6 @@ err := b.RelationA1().Add(b1.ID, a1.ID)
 err := b.RelationA1().Remove(b1.ID, a1.ID)
 ```
 
+## Query
+
 Queries are done in a similar way to querying any other kind of relation.
