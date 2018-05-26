@@ -3,11 +3,11 @@ This model, is a Go struct. It's fields are translated to SQL columns.
 
 Current supported field types:
 
-- [x] int, int32, int64
-- [x] float, float32, float64
-- [x] string, []byte
-- [x] bool
-- [x] time.Time
+- [x] `int`, `int32`, `int64`
+- [x] `float`, `float32`, `float64`
+- [x] `string`, `[]byte`
+- [x] `bool`
+- [x] `time.Time`
 - [x] Other structs that are composed from those fields
 
 The default SQL column type for each field is according to the chosen SQL backend.
